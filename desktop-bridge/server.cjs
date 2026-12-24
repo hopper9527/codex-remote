@@ -153,7 +153,7 @@ async function openDesktopThread(id) {
   });
 }
 
-function createBridge({ store, ipc, activityIpc = ipc, authenticate, openThread = openDesktopThread,
+function createBridge({ store, ipc, activityIpc = ipc, authenticate, pairing = null, openThread = openDesktopThread,
   publicDir = path.join(__dirname, 'public'), ledger = null, queue = null, creator = null, manager = null, catalog = null, modelUpdates = null, defaultCwd = os.homedir(), queueIntervalMs = 2000,
   openReadyTimeoutMs = 10000, openPollIntervalMs = 250, environmentId = randomUUID(), syncWaitMaxMs = 10000, now = Date.now } = {}) {
   const sync = new ThreadSync({ now });
@@ -182,7 +182,12 @@ function createBridge({ store, ipc, activityIpc = ipc, authenticate, openThread 
   ]) {
     const file = path.join(publicDir, name);
     if (fs.existsSync(file)) {
-      const identity = fs.readFileSync(file);
+      let identity = fs.readFileSync(file);
+      if (pairing && name === 'index.html') {
+        identity = Buffer.from(identity.toString('utf8').replace('<html lang="zh-CN">', '<html lang="zh-CN" data-pairing="true">')
+          .replace('返回 HAPI 首页', '连接状态').replace('先登录 HAPI', '请重新扫码')
+          .replace('去 HAPI 首页登录', '查看连接状态').replace('已登录，重新连接', '重试'));
+      }
       staticFiles.set(url, { identity, gzip: gzipSync(identity), mime });
     }
   }
@@ -498,6 +503,7 @@ function createBridge({ store, ipc, activityIpc = ipc, authenticate, openThread 
     res.setHeader('x-frame-options', 'DENY');
     res.setHeader('content-security-policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
     try {
+      if (pairing && !(await pairing.route(req, res))) return;
       const url = new URL(req.url, 'http://localhost');
       if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true });
       if (req.method === 'GET' && url.pathname === '/desktop/descriptor') return json(res, 200, { protocol: 1, environmentId });
@@ -975,12 +981,10 @@ function createBridge({ store, ipc, activityIpc = ipc, authenticate, openThread 
   return server;
 }
 
-if (require.main === module) {
-  const port = Number(process.env.HAPI_DESKTOP_PORT || 3018);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid loopback port');
+function createRuntime({ pairing = null } = {}) {
   const codexHome = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
   const store = new ThreadStore({ codexHome });
-  const auth = createAuthenticator();
+  const auth = pairing || createAuthenticator();
   const stateDir = process.platform === 'win32' ? require('../windows-deployment/paths.cjs').stateDirectory() : path.join(__dirname, 'state');
   const ledger = new ActionLedger(path.join(stateDir, 'actions.sqlite'));
   const queue = new QueueStore(path.join(stateDir, 'queue.sqlite'));
@@ -994,17 +998,27 @@ if (require.main === module) {
     discoverOwner: id => ipc.discoverOwner(id), readSnapshot: id => ipc.readSnapshot(id), close() {},
   } : new DesktopIpcClient({ codexHome, timeoutMs: 1000, allowUserActions: false });
   const creator = windows ? ipc : new ThreadCreator({ codexHome, binary });
-  const manager = new ThreadManager({ codexHome, binary });
+  const manager = pairing ? null : new ThreadManager({ codexHome, binary });
   const catalog = new ModelCatalog({ codexHome, binary });
   const modelUpdates = new ModelUpdateStore(path.join(stateDir, 'model-updates.sqlite'));
   const environmentId = loadEnvironmentId(path.join(stateDir, 'environment-id'));
-  const server = createBridge({ store, ipc, activityIpc, ledger, queue, creator, manager, catalog, modelUpdates, environmentId, authenticate: auth.authenticate });
+  const server = createBridge({ store, ipc, activityIpc, ledger, queue, creator, manager, catalog, modelUpdates, environmentId, pairing, authenticate: auth.authenticate });
+  function close() {
+    activityIpc.close(); ipc.close(); store.close(); ledger.close(); queue.close(); modelUpdates.close();
+  }
+  return { server, close };
+}
+
+if (require.main === module) {
+  const port = Number(process.env.HAPI_DESKTOP_PORT || 3018);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid loopback port');
+  const { server, close } = createRuntime();
   server.listen(port, '127.0.0.1', () => console.log('Codex desktop mobile bridge listening on loopback port ' + port));
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {
-    const stop = () => { activityIpc.close(); ipc.close(); store.close(); ledger.close(); queue.close(); modelUpdates.close(); process.exit(0); };
+    const stop = () => { close(); process.exit(0); };
     server.close(stop);
     setTimeout(stop, 5000).unref();
   });
 }
 
-module.exports = { createBridge, desktopStatus, pendingRequests, BridgeError };
+module.exports = { createBridge, createRuntime, desktopStatus, pendingRequests, BridgeError };

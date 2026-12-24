@@ -1,12 +1,25 @@
 {
   "name": "codex-remote-windows",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "private": true,
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
+    "build": "node desktop/build.cjs",
+    "preview": "node desktop/build.cjs --preview",
     "start": "node run.cjs",
     "check": "node run.cjs --check",
     "test": "node --test --test-concurrency=4 ../desktop-bridge/*.test.cjs ./*.test.cjs"
   },
-  "dependencies": { "@twsxtd/hapi": "0.30.7" }
+  "dependencies": {
+    "@twsxtd/hapi": "0.30.7",
+    "qrcode-generator": "1.4.4"
+  },
+  "devDependencies": {
+    "7zip-bin": "5.2.0",
+    "jsqr": "1.4.0",
+    "playwright-core": "1.56.1",
+    "pngjs": "7.0.0"
+  }
 }

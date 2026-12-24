@@ -17,3 +17,5 @@ private/
 *.hap
 *.app
 local.properties
+windows-deployment/build/
+windows-deployment/dist/

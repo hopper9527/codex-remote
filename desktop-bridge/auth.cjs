@@ -95,6 +95,31 @@ function verifyWithHub(token, hubPort, timeoutMs) {
   });
 }
 
+function validateRequest(req, publicOrigin) {
+  const method = String(req.method || 'GET').toUpperCase();
+  const write = method !== 'GET' && method !== 'HEAD';
+  const requestOrigin = singleHeader(req, 'origin');
+  if (requestOrigin !== undefined && requestOrigin !== publicOrigin) deny(403, 'origin_rejected', 'Use the same secure origin');
+  if (write && requestOrigin !== publicOrigin) deny(403, 'origin_required', 'A same-origin request is required');
+  const fetchSite = singleHeader(req, 'sec-fetch-site');
+  if (fetchSite !== undefined && fetchSite !== 'same-origin' && !(fetchSite === 'none' && !write)) {
+    deny(403, 'origin_rejected', 'Use the same secure origin');
+  }
+  if (write && !/^application\/json(?:\s*;|\s*$)/i.test(String(singleHeader(req, 'content-type') || ''))) {
+    deny(415, 'json_required', 'Send an application/json request');
+  }
+  let url;
+  try {
+    if (!req.url?.startsWith('/') || req.url.startsWith('//')) throw new Error();
+    url = new URL(req.url, publicOrigin);
+  } catch { deny(400, 'invalid_url', 'Invalid request URL'); }
+  for (const key of url.searchParams.keys()) {
+    if (/^(?:token|access_token|accesstoken|authorization|jwt)$/i.test(key)) {
+      deny(400, 'url_credentials_rejected', 'Do not send credentials in URLs');
+    }
+  }
+}
+
 function createAuthenticator(options = {}) {
   const publicOrigin = options.publicOrigin || process.env.HAPI_DESKTOP_PUBLIC_ORIGIN || process.env.HAPI_PROXY_PUBLIC_ORIGIN;
   let origin;
@@ -113,28 +138,7 @@ function createAuthenticator(options = {}) {
   let generation = 0;
 
   async function authenticate(req) {
-    const method = String(req.method || 'GET').toUpperCase();
-    const write = method !== 'GET' && method !== 'HEAD';
-    const requestOrigin = singleHeader(req, 'origin');
-    if (requestOrigin !== undefined && requestOrigin !== publicOrigin) deny(403, 'origin_rejected', 'Use the same secure origin');
-    if (write && requestOrigin !== publicOrigin) deny(403, 'origin_required', 'A same-origin request is required');
-    const fetchSite = singleHeader(req, 'sec-fetch-site');
-    if (fetchSite !== undefined && fetchSite !== 'same-origin' && !(fetchSite === 'none' && !write)) {
-      deny(403, 'origin_rejected', 'Use the same secure origin');
-    }
-    if (write && !/^application\/json(?:\s*;|\s*$)/i.test(String(singleHeader(req, 'content-type') || ''))) {
-      deny(415, 'json_required', 'Send an application/json request');
-    }
-    let url;
-    try {
-      if (!req.url?.startsWith('/') || req.url.startsWith('//')) throw new Error();
-      url = new URL(req.url, publicOrigin);
-    } catch { deny(400, 'invalid_url', 'Invalid request URL'); }
-    for (const key of url.searchParams.keys()) {
-      if (/^(?:token|access_token|accesstoken|authorization|jwt)$/i.test(key)) {
-        deny(400, 'url_credentials_rejected', 'Do not send credentials in URLs');
-      }
-    }
+    validateRequest(req, publicOrigin);
     // Cookies are never read as credentials. The HAPI PWA supplies a JWT in
     // this header after exchanging its existing access token at /api/auth.
     const authorization = singleHeader(req, 'authorization');
@@ -171,4 +175,4 @@ function createAuthenticator(options = {}) {
   return { authenticate, clearCache() { generation++; cache.clear(); inFlight.clear(); } };
 }
 
-module.exports = { AuthError, createAuthenticator };
+module.exports = { AuthError, createAuthenticator, validateRequest };

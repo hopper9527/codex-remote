@@ -1,0 +1,11 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#142a28;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:490px;margin:auto;padding:clamp(24px,7vh,72px) 22px}
+header{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}
+.mark{display:grid;place-items:center;width:38px;height:38px;background:#103d37;color:#a0f5ce;border-radius:11px;font:700 20px/1 monospace}
+section{margin:clamp(36px,10vh,94px) 0 28px;padding:32px 24px;background:white;border:1px solid #dce8e4;border-radius:24px;box-shadow:0 8px 28px #11473a08}
+.label{font-size:14px;color:#08775d;font-weight:650}
+h1{font-size:26px;line-height:1.4;margin:10px 0 14px}p{margin:0;color:#405550}
+strong:not([hidden]){margin:24px 0;display:block;white-space:nowrap;background:#edf8f3;border-radius:15px;text-align:center;font:650 clamp(27px,9vw,42px)/2.4 ui-monospace,monospace;color:#076751;letter-spacing:.06em}
+#warning,footer{color:#637673;font-size:14px}footer{text-align:center;font-size:13px}
+button{border:none;border-radius:12px;background:#11654f;color:white;width:100%;margin-top:24px;font:inherit;padding:12px}

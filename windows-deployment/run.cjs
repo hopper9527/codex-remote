@@ -27,10 +27,10 @@ async function free(port) {
   });
 }
 
-function check() {
+function check({ requireHub = true } = {}) {
   if (process.platform !== 'win32' || process.arch !== 'x64' || Number(process.versions.node.split('.')[0]) !== 24)
     throw Error('此启动器需要 Windows x64 和 Node.js 24 x64。');
-  if (!fs.statSync(hub, { throwIfNoEntry: false })?.size) throw Error('请在 windows-deployment 下运行 npm.cmd ci --ignore-scripts。');
+  if (requireHub && !fs.statSync(hub, { throwIfNoEntry: false })?.size) throw Error('请在 windows-deployment 下运行 npm.cmd ci --ignore-scripts。');
   const binary = findBinary();
   const home = localPath(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'));
   if (!home || !fs.readdirSync(home).some(file => /^state_\d+\.sqlite$/.test(file)))

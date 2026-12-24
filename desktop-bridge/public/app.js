@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const paired = document.documentElement?.dataset?.pairing === 'true';
   const $ = id => document.getElementById(id);
   const ui = Object.fromEntries(['app', 'connection', 'refresh-list', 'tab-current', 'tab-archived', 'list-summary', 'threads',
     'empty-detail', 'conversation', 'back', 'thread-title', 'thread-project', 'thread-status', 'stop-turn', 'notice', 'history', 'older',
@@ -77,14 +78,14 @@
     const write = options.method && options.method !== 'GET';
     const timer = setTimeout(() => controller.abort(), write ? 45000 : 30000);
     try {
-      const response = await fetch(path, { ...options, signal: controller.signal, credentials: 'omit', cache: 'no-store' });
+      const response = await fetch(path, { ...options, signal: controller.signal, credentials: paired ? 'same-origin' : 'omit', cache: 'no-store' });
       let body;
       try { body = await response.json(); }
       catch (error) { throw new RequestError('服务器返回了无法读取的结果，请刷新确认。', response.status, Boolean(write),
         !write && ([408, 502, 503, 504].includes(response.status) ||
           (response.ok && ['TypeError', 'AbortError'].includes(error?.name)))); }
       if (!response.ok) {
-        if (response.status === 401) throw new RequestError('登录已失效，请回到 HAPI 首页登录后重试。', 401);
+        if (response.status === 401) throw new RequestError(paired ? '连接已结束，请在电脑上重新生成二维码。' : '登录已失效，请回到 HAPI 首页登录后重试。', 401);
         const message = typeof body?.message === 'string' && body.message.length < 1000 ? body.message
           : response.status === 409 ? '会话状态已变化，请刷新后再操作。' : '请求未完成，请稍后刷新。';
         throw new RequestError(message, response.status, Boolean(write && (response.status === 408 || response.status >= 500)),
@@ -124,10 +125,10 @@
     return state.authPromise;
   }
   async function api(path, body) {
-    const token = await getJwt();
+    const token = paired ? null : await getJwt();
     try {
       return await fetchJson(`/desktop/api${path}`, { method: body === undefined ? 'GET' : 'POST',
-        headers: { authorization: `Bearer ${token}`, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+        headers: { ...(paired ? {} : { authorization: 'Bearer ' + token }), ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     } catch (error) {
       if (error.status === 401) { state.jwt = null; state.expiresAt = 0; }
