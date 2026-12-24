@@ -42,18 +42,22 @@
 
 图片支持本地允许范围内的 PNG、JPEG、GIF、WebP（含受限制的动画）和 APNG；具体播放效果依设备解码器。不是任意附件下载器，也不是桌面投屏。历史可读不等于能发送；续聊、审批、模型等还取决于电脑桌面版本、当前会话状态与账号权限。
 
-<table>
-  <tr>
-    <td align="center" width="120">
-      <a href="https://zeusnorun.com/"><img src="docs/sponsors/zeus.jpg" alt="Zeus宙斯聚合站" width="96"></a>
-    </td>
-    <td>
-      <strong>特别鸣谢赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></strong><br>
-      Zeus宙斯聚合站汇聚多款前沿大模型，服务于企业、高校和科研工作者。<br>
-      平台秉承「<strong>不掺假、不作恶、不跑路</strong>」的原则，长期为用户提供高速、稳定的 API 服务。
-    </td>
-  </tr>
-</table>
+<br>
+
+<h2 align="center">特别鸣谢</h2>
+
+<p align="center">
+  <a href="https://zeusnorun.com/"><img src="docs/sponsors/zeus.jpg" alt="Zeus宙斯聚合站" width="160"></a>
+</p>
+
+<h3 align="center">赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></h3>
+
+<p align="center">
+  Zeus宙斯聚合站汇聚多款前沿大模型，服务于企业、高校和科研工作者。<br>
+  平台秉承「<strong>不掺假、不作恶、不跑路</strong>」的原则，长期为用户提供高速、稳定的 API 服务。
+</p>
+
+<br>
 
 ## 项目目录与开发说明
 
