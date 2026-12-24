@@ -2,19 +2,6 @@
 
 用手机查看电脑上的 Codex 会话、发送任务和查看回复。任务在自己的电脑上执行。这是社区维护的项目。
 
-<table>
-  <tr>
-    <td align="center" width="120">
-      <a href="https://zeusnorun.com/"><img src="docs/sponsors/zeus.jpg" alt="Zeus宙斯聚合站" width="96"></a>
-    </td>
-    <td>
-      <strong>特别鸣谢赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></strong><br>
-      Zeus宙斯聚合站汇聚多款前沿大模型，服务于企业、高校和科研工作者。<br>
-      平台秉承「<strong>不掺假、不作恶、不跑路</strong>」的原则，长期为用户提供高速、稳定的 API 服务。
-    </td>
-  </tr>
-</table>
-
 **[下载 Windows 一键安装包（x64，约 36 MB）](https://github.com/hopper9527/zeus-gpt-remote/releases/download/v0.6.0/Codex-Remote-Setup-0.6.0-x64.exe)**　·　[扫码图文教程](docs/installer.md)　·　[版本说明和文件校验值](https://github.com/hopper9527/zeus-gpt-remote/releases/tag/v0.6.0)
 
 ## 第一次用，跟着这四步走
@@ -54,6 +41,19 @@
 | 检查工作区 | 从「项目」进入目录、文本文件和 Git 改动预览；「任务动态」查看运行和待确认状态。 |
 
 图片支持本地允许范围内的 PNG、JPEG、GIF、WebP（含受限制的动画）和 APNG；具体播放效果依设备解码器。不是任意附件下载器，也不是桌面投屏。历史可读不等于能发送；续聊、审批、模型等还取决于电脑桌面版本、当前会话状态与账号权限。
+
+<table>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://zeusnorun.com/"><img src="docs/sponsors/zeus.jpg" alt="Zeus宙斯聚合站" width="96"></a>
+    </td>
+    <td>
+      <strong>特别鸣谢赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></strong><br>
+      Zeus宙斯聚合站汇聚多款前沿大模型，服务于企业、高校和科研工作者。<br>
+      平台秉承「<strong>不掺假、不作恶、不跑路</strong>」的原则，长期为用户提供高速、稳定的 API 服务。
+    </td>
+  </tr>
+</table>
 
 ## 项目目录与开发说明
 
