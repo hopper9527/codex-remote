@@ -9,9 +9,8 @@
     </td>
     <td>
       <strong>特别鸣谢赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></strong><br>
-      满血支持 GPT、Claude、DeepSeek、Gemini 等前沿大模型，快速、稳定！<br>
-      坚持「<strong>不掺假、不作恶、不跑路</strong>」的三不原则。<br>
-      可对公，可开票，高性价比。
+      Zeus宙斯聚合站汇聚多款前沿大模型，服务于企业、高校和科研工作者。<br>
+      平台秉承「<strong>不掺假、不作恶、不跑路</strong>」的原则，长期为用户提供高速、稳定的 API 服务。
     </td>
   </tr>
 </table>
