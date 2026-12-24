@@ -57,7 +57,7 @@ Section
     WriteRegStr HKCU "${PRODUCTKEY}" "DisplayIcon" "$INSTDIR\CodexRemote.exe"
     WriteRegStr HKCU "${PRODUCTKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
     WriteRegStr HKCU "${PRODUCTKEY}" "InstallLocation" "$INSTDIR"
-    WriteRegStr HKCU "${PRODUCTKEY}" "URLInfoAbout" "https://github.com/hopper9527/codex-remote"
+    WriteRegStr HKCU "${PRODUCTKEY}" "URLInfoAbout" "https://github.com/hopper9527/zeus-gpt-remote"
     WriteRegDWORD HKCU "${PRODUCTKEY}" "NoModify" 1
     WriteRegDWORD HKCU "${PRODUCTKEY}" "NoRepair" 1
     IfSilent end

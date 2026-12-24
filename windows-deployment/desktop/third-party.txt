@@ -1,5 +1,5 @@
-Codex Remote for Windows 0.6.0
-Source and build instructions: https://github.com/hopper9527/codex-remote/tree/v0.6.0
+zeus-gpt-remote for Windows 0.6.0
+Source and build instructions: https://github.com/hopper9527/zeus-gpt-remote/tree/v0.6.0
 The application is distributed under the GNU Affero General Public License v3.
 The included Node.js runtime, cloudflared and NSIS use their own licenses in
 this directory. Tailscale is optional and is not bundled.

@@ -1,4 +1,4 @@
-# Codex 远程 · 0.6.0
+# zeus-gpt-remote · 0.6.0
 
 用手机查看电脑上的 Codex 会话、发送任务和查看回复。任务在自己的电脑上执行。这是社区维护的项目。
 
@@ -13,11 +13,11 @@
 >
 > **请自行评估并承担使用风险。在适用法律允许的范围内，作者不对因使用本项目导致的数据泄露、数据丢失或其他损失承担责任。** 详见 [许可证](LICENSE) 第 15 至 17 条。
 
-**[下载 Windows 一键安装包（x64，约 36 MB）](https://github.com/hopper9527/codex-remote/releases/download/v0.6.0/Codex-Remote-Setup-0.6.0-x64.exe)**　·　[扫码图文教程](docs/installer.md)　·　[版本说明和文件校验值](https://github.com/hopper9527/codex-remote/releases/tag/v0.6.0)
+**[下载 Windows 一键安装包（x64，约 36 MB）](https://github.com/hopper9527/zeus-gpt-remote/releases/download/v0.6.0/Codex-Remote-Setup-0.6.0-x64.exe)**　·　[扫码图文教程](docs/installer.md)　·　[版本说明和文件校验值](https://github.com/hopper9527/zeus-gpt-remote/releases/tag/v0.6.0)
 
 ## 第一次用，跟着这四步走
 
-1. **电脑安装。** 确认 Windows 桌面版 Codex 已能正常对话。下载上方的 EXE，双击安装。无需下载源码、安装 Node.js 或打开命令行。
+1. **电脑安装。** 确认 Windows 桌面版 Codex 已能正常对话。下载上方的 EXE，双击安装。安装后的桌面快捷方式叫「Codex 远程」。无需下载源码、安装 Node.js 或打开命令行。
 2. **点击「启动远程控制」。** 临时连接会通过 Cloudflare 创建临时公网地址，流量经过第三方。若遇到限流（429），可稍后再试，或在电脑和手机上安装并登录同一网络的 Tailscale，切换到「Tailscale 私有连接」。
 3. **手机扫码。** 用系统相机扫描自己电脑窗口里的二维码，在浏览器中打开。核对两边的六位数字，完全相同才在电脑上点「允许连接」。
 4. **发消息。** 在手机上打开一条测试会话。如果只能查看历史，点「从记录创建分支」或「在此目录新建」。分支和原对话共用项目文件。用完后在电脑上点「停止连接」。

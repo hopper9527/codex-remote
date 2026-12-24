@@ -99,7 +99,7 @@ class RemoteForm : Form {
         secondary=ActionAt("",26,511,172,46,Secondary);
         modeText=TextAt("",20,569,324,25,12,Gray);
         modeText.TextAlign=ContentAlignment.MiddleLeft;
-        var help=ActionAt("使用帮助",345,566,99,31,delegate { Open("https://github.com/hopper9527/codex-remote/blob/main/docs/installer.md"); });
+        var help=ActionAt("使用帮助",345,566,99,31,delegate { Open("https://github.com/hopper9527/zeus-gpt-remote/blob/main/docs/installer.md"); });
         help.BackColor=Paper;help.Font=Face(13,true);
         timer.Interval=500;
         timer.Tick+=delegate {

@@ -8,9 +8,9 @@
 
 ## 1 电脑上下载并解压
 
-1. 用电脑点 [下载项目 ZIP](https://github.com/hopper9527/codex-remote/archive/refs/heads/main.zip)。也可以在 [仓库首页](https://github.com/hopper9527/codex-remote) 点绿色的 **Code**，再点 **Download ZIP**。
+1. 用电脑点 [下载项目 ZIP](https://github.com/hopper9527/zeus-gpt-remote/archive/refs/heads/main.zip)。也可以在 [仓库首页](https://github.com/hopper9527/zeus-gpt-remote) 点绿色的 **Code**，再点 **Download ZIP**。
 2. 找到下载好的文件，右键选择 **全部解压**。解压到自己能找到的位置，例如「文档」。
-3. 打开解压后的文件夹，进入 `codex-remote-main`，直到同时看见 `Check-Windows.cmd` 和 `Start-Windows.cmd`。如果看不到 `.cmd` 后缀，找同名的「Windows 命令脚本」即可。
+3. 打开解压后的文件夹，进入 `zeus-gpt-remote-main`，直到同时看见 `Check-Windows.cmd` 和 `Start-Windows.cmd`。如果看不到 `.cmd` 后缀，找同名的「Windows 命令脚本」即可。
 
 不要直接在压缩包里双击脚本，也不要只下载这两个文件。
 

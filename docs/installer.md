@@ -1,6 +1,6 @@
 # Windows 扫码版 · 第一次连接
 
-[**下载 Codex 远程 0.6.0 安装包（Windows x64）**](https://github.com/hopper9527/codex-remote/releases/download/v0.6.0/Codex-Remote-Setup-0.6.0-x64.exe)　·　[发布说明和 SHA256 校验值](https://github.com/hopper9527/codex-remote/releases/tag/v0.6.0)
+[**下载 zeus-gpt-remote 0.6.0 安装包（Windows x64）**](https://github.com/hopper9527/zeus-gpt-remote/releases/download/v0.6.0/Codex-Remote-Setup-0.6.0-x64.exe)　·　[发布说明和 SHA256 校验值](https://github.com/hopper9527/zeus-gpt-remote/releases/tag/v0.6.0)
 
 **先准备好一台能运行桌面版 Codex 的 Windows 电脑和你自己的手机。** 在电脑上选一个测试项目，先发一条「你好」，确认 Codex 能回复。项目不提供模型账号或额度。
 
