@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "codex-remote-harmony",
+  "version": "0.1.0",
+  "description": "Native HarmonyOS client for a privately deployed Codex desktop bridge.",
+  "main": "",
+  "dependencies": {},
+  "devDependencies": {}
+}

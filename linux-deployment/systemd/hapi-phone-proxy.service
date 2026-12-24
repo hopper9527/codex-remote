@@ -1,0 +1,22 @@
+[Unit]
+Description=Codex remote HTTP entry (loopback)
+Wants=hapi-phone-desktop.service hapi-phone-hub.service
+After=hapi-phone-desktop.service hapi-phone-hub.service
+
+[Service]
+ExecStart=%h/.local/share/hapi-phone/bin/node %h/.local/share/hapi-phone/bin/static-proxy.cjs
+Environment=HAPI_PROXY_PORT=3016
+Environment=HAPI_PROXY_UPSTREAM_PORT=3017
+Environment=HAPI_PROXY_DESKTOP_PORT=3018
+EnvironmentFile=%h/.config/hapi-phone/public-origin.env
+UnsetEnvironment=CLI_API_TOKEN
+UMask=0077
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

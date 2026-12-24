@@ -1,0 +1,17 @@
+[Unit]
+Description=HAPI authentication hub (loopback)
+After=network.target
+
+[Service]
+ExecStart=%h/.local/share/hapi-phone/bin/hapi hub
+Environment=PATH=%h/.local/share/hapi-phone/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HAPI_LISTEN_HOST=127.0.0.1
+Environment=HAPI_LISTEN_PORT=3017
+EnvironmentFile=%h/.config/hapi-phone/public-origin.env
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

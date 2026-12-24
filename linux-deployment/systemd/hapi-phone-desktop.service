@@ -1,0 +1,19 @@
+[Unit]
+Description=Codex remote desktop bridge (loopback)
+Wants=hapi-phone-hub.service
+After=hapi-phone-hub.service
+
+[Service]
+WorkingDirectory=%h/.local/share/hapi-phone/desktop-bridge
+ExecStart=%h/.local/share/hapi-phone/bin/node %h/.local/share/hapi-phone/desktop-bridge/server.cjs
+Environment=HAPI_DESKTOP_PORT=3018
+Environment=HAPI_DESKTOP_HUB_PORT=3017
+EnvironmentFile=%h/.config/hapi-phone/public-origin.env
+UnsetEnvironment=CLI_API_TOKEN
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

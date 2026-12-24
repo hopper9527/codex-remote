@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="在手机上查看并继续电脑上的 Codex 原会话。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+  <meta name="theme-color" content="#F5F7FA">
+  <meta name="apple-mobile-web-app-title" content="Codex 远程">
+  <title>电脑上的 Codex</title>
+  <link rel="manifest" href="/desktop/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/desktop/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/desktop/icon-192.png">
+  <link rel="stylesheet" href="/desktop/style.css">
+  <script defer src="/desktop/activity-model.js"></script>
+  <script defer src="/desktop/workbench.js"></script>
+  <script defer src="/desktop/app.js"></script>
+</head>
+<body>
+  <div id="app" class="app" data-view="list">
+    <aside class="sidebar" aria-label="会话列表">
+      <header class="sidebar-header">
+        <h1>电脑上的 Codex</h1>
+        <p class="intro">查看和继续这台电脑上的会话。</p>
+        <div class="connection-row"><span id="connection" class="connection" role="status">正在连接…</span><button id="refresh-list" class="text-button" type="button">刷新</button></div>
+      </header>
+      <div class="tabs" role="group" aria-label="会话范围">
+        <button id="tab-current" type="button" class="tab selected" aria-pressed="true">工作会话</button>
+        <button id="tab-archived" type="button" class="tab" aria-pressed="false">已归档</button>
+      </div>
+      <div class="session-tools">
+        <input id="thread-search" type="search" placeholder="搜索会话或项目" aria-label="搜索会话或项目">
+        <select id="thread-filter" aria-label="筛选会话"><option value="all">全部状态</option><option value="connected">已连接</option><option value="offline">未连接</option></select>
+        <div class="session-tool-actions"><button id="activity-open" type="button" class="secondary-button">任务动态</button><button id="notifications-enable" type="button" class="text-button">开启系统提醒</button></div>
+        <p id="activity-status" class="activity-status" role="status" aria-live="polite"></p>
+      </div>
+      <p id="list-summary" class="list-summary">正在读取会话</p>
+      <div id="threads" class="threads" aria-live="polite"></div>
+      <footer class="sidebar-footer"><a href="/">返回 HAPI 首页</a><span>任务在电脑上执行</span></footer>
+    </aside>
+    <main class="detail" aria-label="会话内容">
+      <div id="empty-detail" class="empty-detail"><svg class="empty-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="23" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M14 35h12M20 29v6M13 15l4 3-4 3M22 21h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>接着电脑上的工作</h2><p>选择一条会话，查看原来的记录并继续。</p></div>
+      <section id="conversation" class="conversation" hidden>
+        <header class="conversation-header">
+          <button id="back" type="button" class="back-button" aria-label="返回会话列表">‹</button>
+          <div class="conversation-heading"><h2 id="thread-title"></h2><p id="thread-project" class="thread-project"></p></div>
+          <button id="workspace-open" type="button" class="secondary-button">项目</button>
+          <span id="thread-status" class="status-badge"></span>
+          <button id="stop-turn" type="button" class="secondary-button" hidden>停止任务</button>
+        </header>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="history" class="history" tabindex="0" aria-label="聊天记录">
+          <div class="history-start"><button id="older" class="secondary-button" type="button" hidden>查看更早的记录</button><span id="history-summary"></span></div>
+          <div id="messages" class="messages"></div>
+        </div>
+        <button id="new-messages" type="button" class="new-messages" hidden>查看最新消息</button>
+        <section id="pending-panel" class="pending-panel" aria-label="待确认操作" hidden><h3>需要你的确认</h3><div id="pending-requests"></div></section>
+        <section id="queue-panel" class="queue-panel" aria-label="电脑待发消息" hidden>
+          <header class="queue-header"><span id="queue-summary">电脑待发消息</span><button id="queue-refresh" type="button" class="text-button">刷新</button></header>
+          <div id="queue-messages" class="queue-messages"></div>
+          <form id="queue-editor" class="queue-editor" hidden>
+            <label for="queue-edit-text">编辑待发消息</label><textarea id="queue-edit-text" rows="2" maxlength="65536" aria-label="编辑待发消息"></textarea>
+            <p id="queue-edit-status" class="queue-help" role="status"></p>
+            <div class="queue-edit-actions"><button id="queue-edit-cancel" type="button" class="secondary-button">取消编辑</button><button id="queue-save" type="submit" class="secondary-button" disabled>保存</button></div>
+          </form>
+          <p id="queue-status" class="queue-help" role="status" aria-live="polite"></p>
+          <button id="queue-resume" type="button" class="secondary-button" hidden>继续待发</button>
+        </section>
+        <div id="open-panel" class="open-panel" hidden><p><span id="open-description">历史可以查看。要继续工作，请先在电脑打开这条会话。</span></p><button id="open-thread" type="button" class="primary-button">在电脑打开此会话</button>
+          <button id="local-fork" type="button" class="secondary-button" hidden>从记录创建分支</button>
+          <button id="local-new" type="button" class="secondary-button" hidden>在此目录新建</button></div>
+        <form id="composer" class="composer">
+          <label for="message">继续这条会话</label>
+          <textarea id="message" rows="3" placeholder="输入下一步要求…" autocomplete="off" maxlength="60000" aria-describedby="composer-hint composer-shortcut"></textarea>
+          <p id="composer-shortcut" class="composer-shortcut">Ctrl / ⌘ + Enter 发送，Enter 换行</p>
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <button id="composer-plus" class="composer-plus" type="button" aria-label="输入工具" aria-expanded="false" aria-controls="composer-menu">＋</button>
+              <div id="composer-menu" class="composer-menu" hidden><button id="model-settings" class="model-menu-item" type="button">模型设置<span>切换此会话的模型</span></button></div>
+            </div>
+            <p id="composer-hint">消息会发到电脑上的原会话。</p><button id="send" class="primary-button" type="submit" disabled>发送</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <div id="login-panel" class="login-panel" hidden><div class="login-card"><h2>先登录 HAPI</h2><p id="login-message">此页面使用同一个 HAPI 登录。</p><a href="/" class="primary-button">去 HAPI 首页登录</a><button id="retry-login" type="button" class="secondary-button">已登录，重新连接</button></div></div>
+  </div>
+  <dialog id="image-viewer" aria-labelledby="image-title">
+    <header class="image-toolbar"><h2 id="image-title">截图</h2><button id="image-zoom" type="button" class="secondary-button">放大</button><button id="image-close" type="button" class="secondary-button">关闭</button></header>
+    <div id="image-stage" class="image-stage"><img id="image-full" alt="截图" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="></div>
+  </dialog>
+  <dialog id="model-dialog" class="model-dialog" aria-labelledby="model-title" aria-describedby="model-help">
+    <header class="model-header"><h2 id="model-title">模型设置</h2><button id="model-close" type="button" class="secondary-button">取消</button></header>
+    <p id="model-help" class="model-help">下一条消息使用所选模型，当前回复继续使用原模型。</p>
+    <p id="model-current" class="model-current"></p>
+    <p id="model-status" class="model-status" role="status" aria-live="polite"></p>
+    <div id="model-options" class="model-options" role="group" aria-label="可用模型"></div>
+    <footer class="model-footer"><button id="model-refresh" type="button" class="secondary-button">刷新</button><button id="model-apply" type="button" class="primary-button" disabled>应用模型</button></footer>
+  </dialog>
+  <dialog id="workbench-dialog" class="workbench-dialog" aria-labelledby="workbench-title">
+    <header class="workbench-header"><h2 id="workbench-title">项目工作台</h2><button id="workbench-close" type="button" class="secondary-button">关闭</button></header>
+    <nav class="workbench-tabs" aria-label="工作台"><button id="workbench-files" type="button" class="secondary-button">文件</button><button id="workbench-git" type="button" class="secondary-button">Git 改动</button><button id="workbench-activity" type="button" class="secondary-button">任务动态</button><button id="workbench-refresh" type="button" class="text-button">刷新</button></nav>
+    <div class="workbench-actions"><button id="workbench-back" type="button" class="secondary-button" hidden>返回目录</button><button id="workbench-copy" type="button" class="secondary-button" hidden>复制内容</button><button id="workbench-retry" type="button" class="secondary-button" hidden>重试读取</button><span id="workbench-copy-status" role="status" class="workbench-status"></span><span id="workbench-readonly" class="workbench-readonly">只读</span></div>
+    <p id="workbench-status" role="status" aria-live="polite" class="workbench-status"></p>
+    <div id="workbench-list" class="workbench-list" aria-busy="false"></div><pre id="workbench-preview" class="workbench-preview" tabindex="0" aria-label="文件内容或差异"></pre>
+  </dialog>
+</body>
+</html>

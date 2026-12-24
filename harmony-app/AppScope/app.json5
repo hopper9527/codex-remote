@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.local.codexremote",
+    "vendor": "Local",
+    "versionCode": 1004009,
+    "versionName": "0.5.9",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

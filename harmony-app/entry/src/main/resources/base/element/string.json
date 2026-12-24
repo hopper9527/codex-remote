@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "app_name", "value": "Codex 远程" },
+    { "name": "module_desc", "value": "连接自己的电脑，继续原来的 Codex 会话" },
+    { "name": "ability_desc", "value": "Codex 远程电脑与会话列表" }
+  ]
+}
