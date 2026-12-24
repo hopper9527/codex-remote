@@ -2,6 +2,20 @@
 
 用手机查看电脑上的 Codex 会话、发送任务和查看回复。任务在自己的电脑上执行。这是社区维护的项目。
 
+<table>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://zeusnorun.com/"><img src="docs/sponsors/zeus.jpg" alt="Zeus宙斯聚合站" width="96"></a>
+    </td>
+    <td>
+      <strong>特别鸣谢赞助商 · <a href="https://zeusnorun.com/">Zeus宙斯聚合站</a></strong><br>
+      满血支持 GPT、Claude、DeepSeek、Gemini 等前沿大模型，快速、稳定！<br>
+      坚持「<strong>不掺假、不作恶、不跑路</strong>」的三不原则。<br>
+      可对公，可开票，高性价比。
+    </td>
+  </tr>
+</table>
+
 > [!WARNING]
 > **免责声明与数据安全提示｜下载前请阅读**
 >
